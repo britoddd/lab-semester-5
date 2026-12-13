@@ -4,21 +4,25 @@ This repository is **currently on progress**, containing all codes of Deep Learn
 ## Getting Started 
 This repository is split into two different classes: Deep Learning & Speech Recognition. Each class has different dependencies, so you have to install both of them.
 
-## Deep Learning Setup
-### 1. Python Installation
-This whole code in this repository are run with **Python 3.10.9**  
-#### Conda Installation
-If you're using conda, you can create a new conda environment with conda:   
-`conda create -n deep_learning python=3.10.9`  
-#### Global Python Installation
-Otherwise, you can manually install python on:  
-https://www.python.org/downloads/release/python-3109/
+All codes are run with **Python 3.10.9**. Each class folder (`DeepLearning/`, `SpeechRecognition/`) has its own `environment.yml` (for conda) and `requirements.txt` (for pip).
 
-### 2. Mandatory Python Libraries
+### Option 1: Conda (Recommended)
+Run this inside the class folder (`DeepLearning/` or `SpeechRecognition/`):  
+`conda env create -f environment.yml`  
+This creates the environment (`deep_learning` or `speech_recognition`) with Python 3.10.9 and installs everything from `requirements.txt`.
+
+### Option 2: Pip
+Install **Python 3.10.9** manually from:  
+https://www.python.org/downloads/release/python-3109/  
+Then run this inside the class folder (`DeepLearning/` or `SpeechRecognition/`):  
+`pip install -r requirements.txt`
+
+## Deep Learning Setup
 It's highly recommended to create environment with the same version as listed below. If you used newer version of Python, the Tensorflow can't natively use the GPU Acceleration, which run slower because only be able to utilize CPU. Different version also can lead to error when compiling the program because some syntaxes are different between versions. All mandatory libraries has been listed below:
 ```
 gymnasium==0.28.1
 ipykernel==6.19.2
+ipython==8.39.0
 matplotlib==3.7.1
 numpy==1.23.1
 pandas==2.0.3
@@ -28,26 +32,29 @@ tensorflow==2.10.0
 tensorflow-datasets==1.2.0
 transformers==4.29.2
 ```
-All the requirements above can be installed using Python package installer (pip):  
-`pip install -r requirements.txt`
 
 > **Extra note**: Tensorflow GPU acceleration only works on CUDA version 11.2, which is older version. This current setup doesn't work with newer version of NVIDIA GPU
 
 ## Speech Recognition Setup
-This whole code in this repository are run with **Python 3.10.9**. It's recommended to use conda instead of vanilla python, you can create a new conda environment with conda:   
-`conda env create -f environment.yml`  
+All mandatory libraries has been listed below:
+```
+gtts==2.5.4
+ipykernel==7.3.0
+ipython==8.37.0
+librosa==0.11.0
+matplotlib==3.10.9
+numpy==2.2.6
+pydub==0.25.1
+scikit-learn==1.7.2
+scipy==1.15.2
+soundfile==0.14.0
+tensorflow==2.22.0
+torch==2.13.0
+torchaudio==2.11.0
+transformers==4.57.6
+```
 
-All mandatory libraries has been listed below (conda will choose the best version itself):
-```
-python=3.10.9
-pytorch
-torchaudio
-ipykernel
-ipython
-pysoundfile
-librosa
-pydub
-```
+> **Extra note**: `transformers` must stay below version 5, because `Wav2Vec2Tokenizer` (used in session 9) has been removed in version 5.
 
 ## Direct Clone This Repository
 If you want to download all the codes into your own local devices, you can run git with this command inside your  machine:   

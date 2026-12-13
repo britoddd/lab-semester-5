@@ -1,5 +1,6 @@
 gymnasium==0.28.1
 ipykernel==6.19.2
+ipython==8.39.0
 matplotlib==3.7.1
 numpy==1.23.1
 pandas==2.0.3

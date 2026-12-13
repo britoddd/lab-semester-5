@@ -1,0 +1,9 @@
+name: deep_learning
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.9
+  - pip
+  - pip:
+      - -r requirements.txt
